@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-inpaint-nodes-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui-inpaint-nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.4.4"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-inpaint-nodes-offline"
+Upstream = "https://github.com/Acly/comfyui-inpaint-nodes"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui-inpaint-nodes (Offline)"
+Icon = ""
