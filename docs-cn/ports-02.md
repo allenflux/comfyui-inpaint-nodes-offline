@@ -1,4 +1,4 @@
-# comfyui-inpaint-nodes · 接线图册
+# Inpaint Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)
 
@@ -14,15 +14,7 @@
 
 工作流标识 `INPAINT_ShrinkMask`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Shrink Mask"]
-    A["mask · MASK<br/>shrink · INT<br/>blur · INT<br/>blur_type · COMBO"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Shrink Mask · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,15 +30,7 @@ flowchart LR
 
 工作流标识 `INPAINT_StabilizeMask`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Stabilize Mask"]
-    A["mask · MASK<br/>epsilon · FLOAT"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Stabilize Mask · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -60,15 +44,7 @@ flowchart LR
 
 工作流标识 `INPAINT_VAEEncodeInpaintConditioning`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["VAE Encode   Inpaint Conditioning"]
-    A["positive · CONDITIONING<br/>negative · CONDITIONING<br/>vae · VAE<br/>pixels · IMAGE<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent inpaint · LATENT<br/>latent samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAE Encode & Inpaint Conditioning · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# comfyui-inpaint-nodes · 接线图册
+# Inpaint Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `INPAINT_ApplyFooocusInpaint`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Apply Fooocus Inpaint"]
-    A["model · MODEL<br/>patch · INPAINT_PATCH<br/>latent · LATENT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply Fooocus Inpaint · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `INPAINT_MaskedBlur`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Blur Masked Area"]
-    A["image · IMAGE<br/>mask · MASK<br/>blur · INT<br/>falloff · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Blur Masked Area · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,17 +52,7 @@ flowchart LR
 
 工作流标识 `INPAINT_ColorMatch`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Color Match (Masked)"]
-    A["target · IMAGE<br/>reference · IMAGE<br/>strength · FLOAT"] -->|必填| N
-    B["exclude_mask · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Color Match (Masked) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,15 +68,7 @@ flowchart LR
 
 工作流标识 `INPAINT_DenoiseToCompositingMask`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Denoise to Compositing Mask"]
-    A["mask · MASK<br/>offset · FLOAT<br/>threshold · FLOAT"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Denoise to Compositing Mask · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,15 +83,7 @@ flowchart LR
 
 工作流标识 `INPAINT_ExpandMask`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Expand Mask"]
-    A["mask · MASK<br/>grow · INT<br/>blur · INT<br/>blur_type · COMBO"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Expand Mask · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,15 +99,7 @@ flowchart LR
 
 工作流标识 `INPAINT_MaskedFill`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Fill Masked Area"]
-    A["image · IMAGE<br/>mask · MASK<br/>fill · COMBO<br/>falloff · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Fill Masked Area · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,17 +115,7 @@ flowchart LR
 
 工作流标识 `INPAINT_InpaintWithModel`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Inpaint (using Model)"]
-    A["inpaint_model · INPAINT_MODEL<br/>image · IMAGE<br/>mask · MASK<br/>seed · INT"] -->|必填| N
-    B["optional_upscale_model · UPSCALE_MODEL"] -->|可选| N
-    N -->|输出| Z["inpainted image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Inpaint (using Model) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -192,15 +132,7 @@ flowchart LR
 
 工作流标识 `INPAINT_LoadFooocusInpaint`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Load Fooocus Inpaint"]
-    A["head · COMBO<br/>patch · COMBO"] -->|必填| N
-    N -->|输出| Z["inpaint patch · INPAINT_PATCH"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Fooocus Inpaint · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -214,15 +146,7 @@ flowchart LR
 
 工作流标识 `INPAINT_LoadInpaintModel`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Load Inpaint Model"]
-    A["model_name · COMBO"] -->|必填| N
-    N -->|输出| Z["inpaint model · INPAINT_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Inpaint Model · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -235,15 +159,7 @@ flowchart LR
 
 工作流标识 `INPAINT_MaskBoundingBox`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Mask Bounding Box"]
-    A["mask · MASK"] -->|必填| N
-    N -->|输出| Z["x · INT<br/>y · INT<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Bounding Box · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
