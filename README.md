@@ -1,56 +1,79 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Inpaint Nodes · 柔化遮罩边缘并匹配修复区域的色调"></h1>
+# Inpaint Nodes
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/050-inpaint-masked-fill.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-围绕局部重绘提供遮罩扩张、收缩、模糊和区域填充。可接入 Fooocus 重绘条件或专用修复模型，最后用颜色匹配减轻接缝。
+## 简介
 
-## 使用示例
+围绕局部重绘提供遮罩扩张、收缩、模糊和区域填充。
 
-![框选待修复区域 → 扩张并柔化遮罩 → 加载修复模型补全画面 → 匹配修复区域色调](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 独立调整遮罩扩张量、模糊强度和模糊方式
+- 支持专用重绘模型和 Fooocus 重绘条件
+- 颜色匹配可排除指定区域并调整强度
+
+<a name="catalog"></a>
+
+[查看全部 13 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>修复遮罩区域并匹配色调</summary>
+
+先扩张遮罩，让修复范围覆盖物体边缘，再柔化轮廓。修复后如果局部色调与背景有差异，可以用颜色匹配节点调整接缝。
+
+相关节点　[Expand Mask](docs-cn/ports-01.md#node-5) · [Load Inpaint Model](docs-cn/ports-01.md#node-9) · [Inpaint (using Model)](docs-cn/ports-01.md#node-7) · [Color Match (Masked)](docs-cn/ports-01.md#node-3)
+
+![修复遮罩区域并匹配色调](docs-cn/art/workflow.svg)
+
+![Expand Mask 接线图](docs-cn/art/node-005.svg)
+
+</details>
+
+<details>
+<summary>中性色填充</summary>
+
+用全覆盖蒙版填充整张图，填充模式设为 `neutral`，边缘衰减设为 `0`。
+
+示例节点　[Fill Masked Area](docs-cn/ports-01.md#node-6)
+
+![中性色填充](docs-cn/art/node-006.svg)
+
+</details>
+
+<details>
+<summary>在蒙版区域补绘主体</summary>
+
+![在蒙版区域补绘主体](media/inpaint.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[中性色填充 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/050-inpaint-masked-fill.json)
+
+预览图尺寸应为 `64 × 64` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.4.7**　·　**13** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-inpaint-nodes-offline@1.4.7 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Apply Fooocus Inpaint**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Inpaint (using Model)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Apply Fooocus Inpaint](docs-cn/ports-01.md#node-1) | `INPAINT_ApplyFooocusInpaint` | 3 / 0 | `MODEL` |
-| [Blur Masked Area](docs-cn/ports-01.md#node-2) | `INPAINT_MaskedBlur` | 4 / 0 | `IMAGE` |
-| [Color Match (Masked)](docs-cn/ports-01.md#node-3) | `INPAINT_ColorMatch` | 3 / 1 | `IMAGE` |
-| [Denoise to Compositing Mask](docs-cn/ports-01.md#node-4) | `INPAINT_DenoiseToCompositingMask` | 3 / 0 | `MASK` |
-| [Expand Mask](docs-cn/ports-01.md#node-5) | `INPAINT_ExpandMask` | 4 / 0 | `MASK` |
-| [Fill Masked Area](docs-cn/ports-01.md#node-6) | `INPAINT_MaskedFill` | 4 / 0 | `IMAGE` |
-| [Inpaint (using Model)](docs-cn/ports-01.md#node-7) | `INPAINT_InpaintWithModel` | 4 / 1 | `IMAGE` |
-| [Load Fooocus Inpaint](docs-cn/ports-01.md#node-8) | `INPAINT_LoadFooocusInpaint` | 2 / 0 | `INPAINT_PATCH` |
-| [Load Inpaint Model](docs-cn/ports-01.md#node-9) | `INPAINT_LoadInpaintModel` | 1 / 0 | `INPAINT_MODEL` |
-| [Mask Bounding Box](docs-cn/ports-01.md#node-10) | `INPAINT_MaskBoundingBox` | 1 / 0 | `INT` |
-| [Shrink Mask](docs-cn/ports-02.md#node-11) | `INPAINT_ShrinkMask` | 4 / 0 | `MASK` |
-| [Stabilize Mask](docs-cn/ports-02.md#node-12) | `INPAINT_StabilizeMask` | 2 / 0 | `MASK` |
-| [VAE Encode &amp; Inpaint Conditioning](docs-cn/ports-02.md#node-13) | `INPAINT_VAEEncodeInpaintConditioning` | 5 / 0 | `CONDITIONING` · `LATENT` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
